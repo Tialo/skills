@@ -1,6 +1,17 @@
-This repository ships [tstack](tstack/README.md), a plugin with agent workflows, engineering principles and review skills for Claude Code, Codex, and Cursor.
+This repository ships [tstack](tstack/README.md), a plugin with agent workflows, engineering principles, and review skills for Antigravity, Claude Code, Codex, and Cursor.
 
 ## Install
+
+<details>
+<summary><strong>Antigravity</strong></summary>
+
+```bash
+agy plugin install https://github.com/Tialo/skills/tree/main/tstack
+```
+
+Plugins installed with `agy` sync to the Antigravity App in **Customizations** under **Installed**. Open your project and run `/setup-tstack` to configure models and install `cursor-vendored`. To update, run the install command again.
+
+</details>
 
 <details>
 <summary><strong>Claude Code</strong></summary>

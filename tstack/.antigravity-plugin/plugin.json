@@ -1,0 +1,28 @@
+{
+  "name": "tstack",
+  "displayName": "tstack",
+  "version": "0.3.0",
+  "description": "if you want to go fast, go deep first. tstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Tialo",
+    "url": "https://github.com/Tialo"
+  },
+  "homepage": "https://github.com/Tialo/skills/tree/main/tstack",
+  "repository": "https://github.com/Tialo/skills",
+  "license": "MIT",
+  "keywords": [
+    "tstack",
+    "tialo-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop"
+  ],
+  "suggestedPrompts": [
+    "/setup-tstack Configure models and budget for this project",
+    "/tialo-mode Work through this task with tstack playbooks and principles",
+    "/interrogate Stress test the current branch diff for real bugs"
+  ]
+}

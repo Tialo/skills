@@ -28,25 +28,27 @@ If the project's tstack rule exists, read it and treat its budget, options, and 
 
 ### 3. Budget, options, map, and confirm
 
-**(a) Ask for a budget and the harness options.** Ask in one structured question round (harness: interaction). Offer these three budgets with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the defaults.
+**(a) Ask for a budget and the harness options.** Ask in one structured question round (harness: interaction). Offer the `large`, `medium`, and `small` budgets, and name the current budget when the rule records one. With no rule, say that `large` matches the defaults. For effort-based harnesses, use these exact labels:
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
+When the `models` topic defines a tier ladder instead of reasoning efforts, use the topic's tier labels.
+
 Add one question per harness option the topic lists.
 
-**(b) Apply them.** Build the working table from the defaults, and on a re-run keep any role the user changed. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Set the effort of every model in the role, panel entries included, to the role's target, in the topic's value format. If the result is not detected, use the same model with the highest detected effort at or below the target, else mark the role as needing a choice. Apply the options as the topic says. On a re-run, when a newer version of a role's model is detected, offer to move the role to it.
+**(b) Apply them.** Build the working table from the defaults, and on a re-run keep any role the user changed. Each role has a target level on the harness's ladder, either `xhigh` > `high` > `medium` > `low` for effort-based harnesses or the topic's tier ladder when the harness has no separate effort token. `large` keeps each role's default level, `medium` lowers it one step, and `small` lowers it two steps. No role runs above the topic's cap (`xhigh` for effort-based harnesses), and a target at the bottom of the ladder stays there. Set every entry in the role, panel entries included, to its target level in the topic's value format. If a result is not detected, use the highest detected level at or below the target. Keep the same model when model and effort are separate. If none is detected, mark the role as needing a choice. Apply the options as the topic says. On a re-run, when a newer version of a role's model is detected, offer to move the role to it.
 
-**(c) Show the roles and confirm.** Show every role with its value, marking any value not detected as needing a choice, and list each line step 2 dropped. Ask whether to accept as-is or change specific roles, in a structured question. Offer the detected models at `xhigh` or below, plus no line, which runs the role on the parent model. `arena runners` and `interrogate reviewers` are lists, so their length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge, the first entry whose model family differs from the parent's (harness: subagents), so order it by preference. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its value, marking any value not detected as needing a choice, and list each line step 2 dropped. Ask whether to accept as-is or change specific roles, in a structured question. Offer the detected models at or below the topic's cap (`xhigh` for effort-based harnesses), plus no line, which runs the role on the parent model. `arena runners` and `interrogate reviewers` are lists, so their length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge, the first entry whose model family differs from the parent's (harness: subagents), so order it by preference. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
-Every model written must be detected and at `xhigh` or below. If a chosen model is not available, stop and ask again.
+Every model written must be detected and at or below the topic's cap (`xhigh` for effort-based harnesses). If a chosen model is not available, stop and ask again.
 
 ### 5. Write the rule
 
-Write the rule file in the topic's shape: the header comment, the `harness` line, the `budget` line with the chosen label and the effort it names, one line per harness option, and one line per role. Replace the previous tstack rule at the location the topic specifies.
+Write the rule file in the topic's shape: the header comment, the `harness` line, the `budget` line with the chosen label and the effort or tier it names, one line per harness option, and one line per role. Replace the previous tstack rule at the location the topic specifies.
 
 ### 6. Install external skills
 

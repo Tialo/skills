@@ -37,7 +37,17 @@ claude code prefixes plugin commands and agents, so `/tialo-mode` is `/tstack:ti
 
 in codex, run `codex plugin marketplace add Tialo/skills` and `codex plugin add tstack@tialo`. use `$tstack:setup-tstack` and `$tstack:tialo-mode` for the commands below.
 
-the skills use harness-neutral terms. the [`harness`](./skills/harness/SKILL.md) skill maps them for cursor, claude code, and codex, one small topic file per area, and a skill reads only the topic its step needs. other harnesses get no mapping, so the agent maps the terms itself.
+in antigravity:
+
+```bash
+agy plugin install https://github.com/Tialo/skills/tree/main/tstack
+```
+
+plugins installed with `agy` sync to the antigravity app in **customizations** under **installed**. open your project and run `/setup-tstack` to configure models and install `cursor-vendored`. to update, run the install command again.
+
+commands in antigravity use `/<name>`, such as `/setup-tstack` and `/tialo-mode`. while `tstack` is enabled, its `/swarm` and `/grill-me` skills override antigravity's built-in versions.
+
+the skills use harness-neutral terms. the [`harness`](./skills/harness/SKILL.md) skill maps them for antigravity, claude code, codex, and cursor, one small topic file per area, and a skill reads only the topic its step needs. other harnesses get no mapping, so the agent maps the terms itself.
 
 ## get started
 
@@ -48,13 +58,13 @@ two steps:
 
 new here? the [tstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification. stuck, or unsure which skill fits? ask [`/tialo-help`](./skills/tialo-help/SKILL.md).
 
-that's it. the other skills are situational, and the mode skill uses them for you as needed. [`/setup-tstack`](./skills/setup-tstack/SKILL.md) maps each role to a model in a project rule, and with no rule every role runs on your chat's model. in codex, its defaults send them to gpt-6.2-sol at xhigh, with a gpt-6.2-sol / gpt-6.2-astra / gpt-6.1-terra panel. outside a panel, gpt-6.2-astra runs only when you name it or after two gpt-6.2-sol runs of the same brief fail. in cursor and claude code, its defaults send code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon in cursor, and fable 5.2 / opus 5.5 / sonnet 5.5 in claude code.
+that's it. the other skills are situational, and the mode skill uses them for you as needed. [`/setup-tstack`](./skills/setup-tstack/SKILL.md) maps each role to a model in a project rule, and with no rule every role runs on your chat's model. in codex, its defaults send them to gpt-6.2-sol at xhigh, with a gpt-6.2-sol / gpt-6.2-astra / gpt-6.1-terra panel. outside a panel, gpt-6.2-astra runs only when you name it or after two gpt-6.2-sol runs of the same brief fail. in cursor and claude code, its defaults send code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon in cursor, and fable 5.2 / opus 5.5 / sonnet 5.5 in claude code. in antigravity, its defaults map roles onto gemini tiers (`pro`, `flash`, `flash_lite`) in `.agents/rules/tstack.md`. under `large`, code delegates, prose, and judgment run on `pro`, the review panels run `pro / pro / flash`, and `swarm workers` run on `flash`. `medium` lowers each tier one step (`pro` to `flash`, `flash` to `flash_lite`), and `small` lowers two steps with a floor at `flash_lite`.
 
 ## usage
 
 use [`/tialo-mode`](./skills/tialo-mode/SKILL.md) at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.
 
-in codex, pick `tstack:tialo-mode` from the skill menu by typing `$` before your task. in cursor, pick `/tialo-mode` from the `/` menu.
+in antigravity, type `/tialo-mode` before your task. in codex, pick `tstack:tialo-mode` from the skill menu by typing `$` before your task. in cursor, pick `/tialo-mode` from the `/` menu.
 
 ### just use [`/tialo-mode`](./skills/tialo-mode/SKILL.md)
 
@@ -99,9 +109,9 @@ when invoked it:
 
 the full rules and playbooks live in [`skills/tialo-mode/SKILL.md`](./skills/tialo-mode/SKILL.md).
 
-in cursor, to keep [`/tialo-mode`](./skills/tialo-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only. in claude code, a loaded skill stays in the chat until compaction drops it.
+in cursor, to keep [`/tialo-mode`](./skills/tialo-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only. in claude code, a loaded skill stays in the chat until compaction drops it. in antigravity, a loaded skill stays in the conversation until `/compact` or a new conversation.
 
-[`/tialo-mode`](./skills/tialo-mode/SKILL.md) can repeat a check until it passes. use `/loop` in cursor or claude code. in codex, use `/goal` if you want to set a persistent objective.
+[`/tialo-mode`](./skills/tialo-mode/SKILL.md) can repeat a check until it passes. use `/loop` in cursor or claude code. in antigravity, use `/goal` or `/schedule`. in codex, use `/goal` if you want to set a persistent objective.
 
 ## skills
 
@@ -138,7 +148,7 @@ in cursor, to keep [`/tialo-mode`](./skills/tialo-mode/SKILL.md) on across turns
 | [`/swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
 | [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
 | [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
-| [`harness`](./skills/harness/SKILL.md) | other skills read it to map harness-neutral terms to claude code, codex, or cursor. |
+| [`harness`](./skills/harness/SKILL.md) | other skills read it to map harness-neutral terms to antigravity, claude code, codex, or cursor. |
 | [`/setup-tstack`](./skills/setup-tstack/SKILL.md) | you want to pick which models tstack uses per role. detects your models and writes a config rule. |
 | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
@@ -257,7 +267,11 @@ a few things `tialo-mode` references but doesn't bundle. in cursor:
 
 install `cursor-team-kit` alongside tstack if you want the full set.
 
-in claude code and codex, `deslop`, `control-cli`, and `control-ui` come from the [`cursor-vendored`](../cursor-vendored/) plugin in the same marketplace. claude code installs it with tstack as a dependency, so they are `/cursor-vendored:deslop` and so on. claude code has no `/create-skill`, so use a `skill-creator` skill if you have one.
+in antigravity, claude code, and codex, `deslop`, `control-cli`, and `control-ui` come from the [`cursor-vendored`](../cursor-vendored/) plugin in this repository.
+
+in antigravity, `/setup-tstack` installs `cursor-vendored`. for skill authoring, use the built-in `/agy-customizations` skill.
+
+in claude code, `cursor-vendored` installs with tstack as a dependency, so the commands are `/cursor-vendored:deslop` and so on. claude code has no `/create-skill`, so use a `skill-creator` skill if you have one.
 
 in codex, `$tstack:setup-tstack` installs `cursor-vendored`. codex has its own `$skill-creator`.
 

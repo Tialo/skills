@@ -18,8 +18,8 @@
 * Removed the Origin forge and the built-in PR tool from the opening-a-pr playbook; PR commands now use `gh` only.
 * Renumbered guide pages 08–10 to 07–09 after removing the overnight page.
 * Removed `typescript-best-practices`. Shared skills support external type checkers or manual type analysis when the compiler does not check types.
-* Made tstack harness-agnostic. Skills use harness-neutral terms, and the new `harness` skill maps them for Claude Code, Codex, and Cursor. Vendored the Cursor-native `deslop`, `control-cli`, and `control-ui` as the separate `cursor-vendored` plugin for Claude Code and Codex, and removed the separate Claude Code build.
-* `setup-tstack` writes a project rule with the model for each role and the harness options.
+* Made tstack harness-agnostic. Skills use harness-neutral terms, and the new `harness` skill maps them for Antigravity, Claude Code, Codex, and Cursor. Vendored the Cursor-native `deslop`, `control-cli`, and `control-ui` as the separate `cursor-vendored` plugin for Antigravity, Claude Code, and Codex, and removed the separate Claude Code build.
+* `setup-tstack` writes a project rule with the model or tier for each role and the harness options.
 * Added the `report-upstream-issues` skill.
 * Added the `grill-me` and `improve-codebase-architecture` skills from mattpocock/skills.
-* `create-verification-skill` and `create-formal-verification-skill` write the generated skill to `.agents/skills/`, shared by Claude Code, Codex, and Cursor; in Claude Code they also symlink it into `.claude/skills/`. `maintain-verification-skill` looks for it there.
+* `create-verification-skill` and `create-formal-verification-skill` write the generated skill to `.agents/skills/`, shared by Antigravity, Claude Code, Codex, and Cursor; in Claude Code they also symlink it into `.claude/skills/`. `maintain-verification-skill` looks for it there.

@@ -10,7 +10,7 @@ tstack skills use harness-neutral terms. A step marked `(harness: <topic>)` uses
 
 ## Find the harness
 
-Use the current client's identity. Claude Code uses `claude-code`, Codex uses `codex`, and Cursor uses `cursor`. If the client is ambiguous, check the subagent tool: `Agent`, `spawn_agent`, or `Task`, respectively. Use the tstack rule whose `harness:` line matches this client. For an unlisted client, map each term to the tools available in the session.
+Use the current client's identity. Antigravity uses `antigravity`, Claude Code uses `claude-code`, Codex uses `codex`, and Cursor uses `cursor`. If the client is ambiguous, check the subagent tool: `invoke_subagent`, `Agent`, `spawn_agent`, or `Task`, respectively. Use the tstack rule whose `harness:` line matches this client. For an unlisted client, map each term to the tools available in the session.
 
 ## Terms
 
