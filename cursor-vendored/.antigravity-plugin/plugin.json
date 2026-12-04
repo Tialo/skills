@@ -1,7 +1,7 @@
 {
   "name": "cursor-vendored",
   "displayName": "cursor-vendored",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Cursor's deslop, control-cli, and control-ui skills, vendored for harnesses without cursor-team-kit.",
   "author": {
     "name": "Tialo",
